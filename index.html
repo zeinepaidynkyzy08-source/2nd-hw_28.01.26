@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lorem Ipsum Generator</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      padding-top: 30px;
+    }
+
+    .container {
+      background: white;
+      width: 500px;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: green;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: darkgreen;
+    }
+
+    textarea {
+      width: 100%;
+      height: 150px;
+      margin-top: 20px;
+      border-radius: 5px;
+      border: 2px solid #4d97ff;
+      padding: 10px;
+      font-size: 14px;
+      resize: none;
+    }
+
+    .value {
+      margin-top: 5px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Lorem Ipsum Generator</h1>
+
+  <label>Paragraphs:</label>
+  <input type="range" id="paragraphs" min="1" max="10" value="2">
+  <div class="value" id="pValue">2</div>
+
+  <label>Words per Paragraph:</label>
+  <input type="range" id="words" min="5" max="50" value="10">
+  <div class="value" id="wValue">10</div>
+
+  <label>Tag:</label>
+  <input type="text" id="tag" value="<p>">
+
+  <label>Include HTML:</label>
+  <select id="includeHTML">
+    <option value="yes">Yes</option>
+    <option value="no">No</option>
+  </select>
+
+  <button onclick="generateLorem()">Generate Lorem Ipsum</button>
+
+  <textarea id="output" placeholder="Your lorem ipsum text will appear here..."></textarea>
+
+</div>
+
+<script>
+  const wordsList = [
+    "lorem","ipsum","dolor","sit","amet","consectetur",
+    "adipiscing","elit","sed","do","eiusmod","tempor",
+    "incididunt","ut","labore","et","dolore","magna","aliqua"
+  ];
+
+  const pSlider = document.getElementById("paragraphs");
+  const wSlider = document.getElementById("words");
+  const pValue = document.getElementById("pValue");
+  const wValue = document.getElementById("wValue");
+
+  pSlider.oninput = () => pValue.textContent = pSlider.value;
+  wSlider.oninput = () => wValue.textContent = wSlider.value;
+
+  function generateLorem() {
+    const paragraphs = parseInt(pSlider.value);
+    const wordsPerParagraph = parseInt(wSlider.value);
+    const tag = document.getElementById("tag").value;
+    const includeHTML = document.getElementById("includeHTML").value;
+    const output = document.getElementById("output");
+
+    let result = "";
+
+    for (let i = 0; i < paragraphs; i++) {
+      let sentence = "";
+
+      for (let j = 0; j < wordsPerParagraph; j++) {
+        const randomWord = wordsList[Math.floor(Math.random() * wordsList.length)];
+        sentence += randomWord + " ";
+      }
+
+      sentence = sentence.trim() + ".";
+
+      if (includeHTML === "yes") {
+        result += tag + " " + sentence + "\n\n";
+      } else {
+        result += sentence + "\n\n";
+      }
+    }
+
+    output.value = result;
+  }
+</script>
+
+</body>
+</html>
